@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Ayush Ki Duniya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+body{overflow:hidden;color:white;text-align:center;background:black;}
+
+section{
+height:100vh;
+width:100%;
+position:absolute;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+transition:1s;
+}
+
+/* INTRO */
+#intro{
+background:linear-gradient(135deg,#ff9966,#ff5e62);
+}
+
+.cartoon{font-size:100px;animation:walk 2s forwards;}
+.box{font-size:60px;animation:throw 1s 2s forwards;}
+
+@keyframes walk{
+from{transform:translateX(-400px);}
+to{transform:translateX(0);}
+}
+@keyframes throw{
+to{transform:translateY(300px) rotate(720deg);opacity:0;}
+}
+
+/* LOGIN */
+#login{
+background:linear-gradient(45deg,#141e30,#243b55);
+opacity:0;
+pointer-events:none;
+}
+
+.glass{
+background:rgba(255,255,255,0.1);
+padding:40px;
+border-radius:20px;
+backdrop-filter:blur(15px);
+box-shadow:0 0 40px rgba(0,0,0,0.6);
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 20px #ff5e62;}
+to{box-shadow:0 0 40px #36d1dc;}
+}
+
+input{
+padding:12px;
+margin:10px;
+width:250px;
+border:none;
+border-radius:10px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff5e62;
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+background:#36d1dc;
+}
+
+/* CELEBRATION */
+#celebration{
+background:radial-gradient(circle,#000,#222);
+opacity:0;
+pointer-events:none;
+}
+
+.touchText{
+font-size:18px;
+color:yellow;
+animation:blink 1s infinite;
+margin-bottom:10px;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0;}
+100%{opacity:1;}
+}
+
+.gift{
+font-size:60px;
+cursor:pointer;
+margin:20px;
+animation:shake 2s infinite;
+}
+
+@keyframes shake{
+0%{transform:rotate(0);}
+25%{transform:rotate(5deg);}
+50%{transform:rotate(0);}
+75%{transform:rotate(-5deg);}
+100%{transform:rotate(0);}
+}
+
+.message{
+margin-top:20px;
+font-size:22px;
+color:#ff5e62;
+}
+
+/* SURPRISE PAGE */
+#surprise{
+background:linear-gradient(to right,#8e2de2,#4a00e0);
+opacity:0;
+pointer-events:none;
+}
+
+/* DRAGON PAGE */
+#dragonPage{
+background:linear-gradient(to right,#000428,#004e92);
+opacity:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.dragon{
+font-size:100px;
+position:absolute;
+top:100px;
+left:-200px;
+animation:fly 10s linear infinite;
+}
+
+.fire{
+position:absolute;
+font-size:40px;
+top:180px;
+animation:fire 1s infinite alternate;
+}
+
+@keyframes fly{
+0%{left:-200px;}
+100%{left:110%;}
+}
+
+@keyframes fire{
+from{opacity:0.3;}
+to{opacity:1;}
+}
+
+.finalText{
+font-size:35px;
+margin-top:250px;
+animation:fadeIn 2s infinite alternate;
+}
+
+@keyframes fadeIn{
+from{opacity:0.5;}
+to{opacity:1;}
+}
+
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<section id="intro">
+<div class="cartoon">😎</div>
+<div class="box">📦</div>
+</section>
+
+<!-- LOGIN -->
+<section id="login">
+<div class="glass">
+<h2>✨ Welcome To Ayush World ✨</h2>
+<input type="text" id="name" placeholder="Enter Name"><br>
+<input type="password" id="pass" placeholder="Enter 8 Character Password"><br>
+<button onclick="login()">Enter</button>
+</div>
+</section>
+
+<!-- CELEBRATION -->
+<section id="celebration">
+<h1 id="welcomeText">🎉 Hello 🎉</h1>
+<h2>Aap ka swagat hai Ayush ki duniya me</h2>
+
+
+
+<div>
+<span class="gift" onclick="showMessage('You are so cute 😊')">🎁Touchme</span>
+<span class="gift" onclick="showMessage('Chocolate for you 🍫')">🍫Touchme</span>
+<span class="gift" onclick="showMessage('You are special 💖')">💝Touchme</span>
+</div>
+
+<div class="message" id="msg"></div>
+
+<br>
+<button onclick="nextSurprise()">Next Surprise</button>
+</section>
+
+<!-- SURPRISE PAGE -->
+<section id="surprise">
+<h1>🌟 Surprise Page 🌟</h1>
+<h2>You unlocked secret power of Ayush World 🔥</h2>
+<button onclick="nextPage()">Final Page</button>
+</section>
+
+<!-- DRAGON PAGE -->
+<section id="dragonPage">
+<div class="dragon">🐉</div>
+<div class="fire">🔥🔥🔥</div>
+<div class="finalText">
+✨ Thank You For Visiting My Website ✨<br>
+You Are Always Welcome In Ayush Ki Duniya 💎
+</div>
+</section>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("intro").style.opacity="0";
+setTimeout(()=>{
+document.getElementById("login").style.opacity="1";
+document.getElementById("login").style.pointerEvents="auto";
+},1000);
+},3500);
+
+function login(){
+let name=document.getElementById("name").value;
+let pass=document.getElementById("pass").value;
+
+if(name!="" && pass.length>=8){
+document.getElementById("welcomeText").innerText="🎉 Hello "+name+" 🎉";
+document.getElementById("login").style.opacity="0";
+setTimeout(()=>{
+document.getElementById("celebration").style.opacity="1";
+document.getElementById("celebration").style.pointerEvents="auto";
+},1000);
+}else{
+alert("Name aur minimum 8 character password dalo!");
+}
+}
+
+function showMessage(text){
+document.getElementById("msg").innerText=text;
+}
+
+function nextSurprise(){
+document.getElementById("celebration").style.opacity="0";
+setTimeout(()=>{
+document.getElementById("surprise").style.opacity="1";
+document.getElementById("surprise").style.pointerEvents="auto";
+},1000);
+}
+
+function nextPage(){
+document.getElementById("surprise").style.opacity="0";
+setTimeout(()=>{
+document.getElementById("dragonPage").style.opacity="1";
+document.getElementById("dragonPage").style.pointerEvents="auto";
+},1000);
+}
+
+</script>
+
+</body>
+</html>
